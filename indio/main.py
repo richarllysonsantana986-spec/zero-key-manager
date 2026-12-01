@@ -40,75 +40,53 @@ async def home(request: Request):
         activated = str(request.session.get("activated_at", time.time()))
         activation_id = html.escape(str(request.session.get("activation_id", activated)))
         return page(f"""
-<section class="panel dashboard" data-activation-id="{activation_id}" data-activated-at="{activated}" data-expiry="{expiry}">
-  <div class="welcome"><div><span class="eyebrow">ACESSO AUTORIZADO</span><h2>Bem-vindo, {label}</h2><p class="muted">Sua Key foi validada.</p></div><span class="live-dot">ATIVO</span></div>
-  <div class="status"><span class="ok">● Key válida</span><p>Validade: {expiry}</p></div>
-  <h3>Diagnóstico do dispositivo</h3>
-  <div class="tiles">
-    <article class="tile"><span class="tile-icon">◉</span><b>Wi-Fi / Internet</b><strong id="wifi-state">Verificando…</strong><small id="wifi-detail">Consultando o navegador</small></article>
-    <article class="tile"><span class="tile-icon">▣</span><b>Compatibilidade</b><strong id="android-state">Verificando…</strong><small id="android-detail">Analisando o dispositivo</small></article>
-    <article class="tile"><span class="tile-icon">⇄</span><b>Proxy</b><strong id="proxy-state">Não configurado</strong><small id="proxy-detail">Nenhum servidor proxy foi conectado</small></article>
-  </div>
-  <h3>Conexão</h3>
-  <div class="actions">
-    <button type="button" id="proxy-button" class="secondary">ABRIR CONFIGURAÇÕES WI-FI</button>
-    <button type="button" id="test-button">TESTAR CONEXÃO DO PAINEL</button>
-  </div>
-  <p id="test-result" class="muted hint" aria-live="polite">O teste verifica a comunicação com este painel.</p>
-  <div class="notice"><b>Importante:</b> o site ainda não possui um servidor proxy configurado. O botão abre as configurações Wi-Fi do Android; ele não ativa um proxy automaticamente. O navegador também não permite confirmar com precisão o tipo de rede em todos os aparelhos.</div>
-  <h3>Histórico de ativações</h3>
-  <div id="activation-history" class="history"><p class="muted">Carregando histórico…</p></div>
-  <div class="notice"><b>Área de demonstração:</b> o FOV abaixo é apenas um controle visual ilustrativo. Não altera a câmera nem o funcionamento de jogos.</div>
-  <h3>Configurações visuais demonstrativas</h3>
-  <div class="tile" style="margin-bottom:10px"><b>Área de referência</b>
+<section class="panel dashboard">
+  <div class="welcome"><div><span class="eyebrow">INDIO CHEAT • ACESSO AUTORIZADO</span><h2>PAINEL HACK</h2><p class="muted">Bem-vindo, {label}</p></div><span class="live-dot">KEY ATIVA</span></div>
+  <div class="status"><span class="ok">● SISTEMA AUTORIZADO</span><p>Validade: {expiry}</p></div>
+  <h3>CONFIGURAÇÕES VISUAIS</h3>
+  <div class="tile">
+    <b>Área de referência</b>
     <div class="actions" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
       <button type="button" class="secondary target-option" data-target="Peito">PEITO</button>
       <button type="button" class="secondary target-option" data-target="Pescoço">PESCOÇO</button>
       <button type="button" class="secondary target-option" data-target="Cabeça">CABEÇA</button>
-    </div><p id="target-selected" class="muted hint" aria-live="polite">Seleção visual: Peito</p>
+    </div>
+    <p id="target-selected" class="muted hint">Seleção visual: Peito</p>
   </div>
-  <div class="tile" style="margin-bottom:10px"><b>ESP demonstrativo</b>
-    <p class="muted hint">Prévia ilustrativa no painel; não identifica nem acompanha jogadores no jogo.</p>
-    <button type="button" id="esp-toggle" class="secondary" aria-pressed="false">ATIVAR PRÉVIA ESP</button>
+  <div class="tile" style="margin-top:10px">
+    <b>ESP demonstrativo</b>
+    <p class="muted hint">Efeito visual de demonstração dentro deste painel, sem leitura ou rastreamento de jogadores.</p>
+    <button type="button" id="esp-toggle" class="secondary" aria-pressed="false">ATIVAR ESP DEMO</button>
   </div>
-  <h3>FOV demonstrativo</h3>
-  <div class="fov-row"><label for="fov-range">Campo visual ilustrativo</label><output id="fov-value">90°</output></div>
+  <h3>FOV REGULÁVEL</h3>
+  <div class="fov-row"><label for="fov-range">Campo visual</label><output id="fov-value">90°</output></div>
   <input id="fov-range" class="range" type="range" min="30" max="180" value="90">
-  <div class="fov-preview" id="fov-preview"><div id="fov-circle"></div><span>PRÉVIA VISUAL</span></div>
+  <div class="fov-preview" id="fov-preview"><div id="fov-circle"></div><span>PRÉVIA DO PAINEL</span></div>
+  <p class="notice">Painel visual. Os controles não modificam jogos nem ativam funções externas.</p>
   <form method="post" action="/logout"><button class="logout" type="submit">SAIR</button></form>
 </section>
 <script>
 (()=>{{
  const $=id=>document.getElementById(id);
- const net=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
- const online=navigator.onLine;
- $("wifi-state").textContent=online?"Conectado":"Sem conexão";
- $("wifi-detail").textContent=net&&net.type?(net.type==="wifi"?"Wi-Fi detectado":("Rede: "+net.type)):(online?"Tipo de rede não informado pelo navegador":"Verifique sua internet");
- const ua=navigator.userAgent||"";
- const android=ua.match(/Android\s([0-9.]+)/i);
- $("android-state").textContent=android?"Android detectado":"Android não confirmado";
- $("android-detail").textContent=android?("Versão "+android[1]+" • navegador compatível"):"Abra este painel em um navegador Android atualizado";
- $("proxy-button").addEventListener("click",()=>{{
-   $("proxy-detail").textContent="Abra as configurações e configure um proxy fornecido pelo administrador.";
-   window.location.href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
+ document.querySelectorAll(".target-option").forEach(btn=>btn.addEventListener("click",()=>{{
+   $("target-selected").textContent="Seleção visual: "+btn.dataset.target;
+   document.querySelectorAll(".target-option").forEach(x=>x.classList.toggle("selected",x===btn));
+ }}));
+ const esp=$("esp-toggle");
+ esp.addEventListener("click",()=>{{
+   const on=esp.getAttribute("aria-pressed")!=="true";
+   esp.setAttribute("aria-pressed",String(on));
+   esp.textContent=on?"DESATIVAR ESP DEMO":"ATIVAR ESP DEMO";
+   $("fov-preview").classList.toggle("esp-on",on);
+   $("fov-circle").style.borderStyle=on?"dashed":"solid";
  }});
- $("test-button").addEventListener("click",async()=>{{
-   const b=$("test-button");b.disabled=true;b.textContent="TESTANDO…";$("test-result").textContent="Verificando comunicação com o painel…";
-   const t=performance.now();
-   try{{const r=await fetch("/health",{{cache:"no-store"}});if(!r.ok)throw new Error("HTTP "+r.status);const ms=Math.round(performance.now()-t);$("test-result").textContent="Conexão com o painel OK • "+ms+" ms";}}
-   catch(e){{$("test-result").textContent="Falha ao alcançar o painel. Verifique sua internet."}}
-   finally{{b.disabled=false;b.textContent="TESTAR CONEXÃO DO PAINEL"}}
- }});
- try{{
-   const root=document.querySelector(".dashboard"),id=root.dataset.activationId;
-   const list=JSON.parse(localStorage.getItem("indio_activation_history")||"[]");
-   if(!list.some(x=>x.id===id)){{list.unshift({{id,at:Number(root.dataset.activatedAt),expiry:root.dataset.expiry}});}}
-   const limited=list.slice(0,10);localStorage.setItem("indio_activation_history",JSON.stringify(limited));
-   $("activation-history").innerHTML=limited.map(x=>"<div class='history-item'><b>Key ativada</b><span>"+new Date(x.at*1000).toLocaleString("pt-BR")+"</span><small>Validade: "+String(x.expiry).replace(/[&<>"]/g,"")+"</small></div>").join("");
- }}catch(e){{$("activation-history").textContent="Histórico indisponível neste navegador."}}
- document.querySelectorAll(".target-option").forEach(btn=>btn.addEventListener("click",()=>{$("target-selected").textContent="Seleção visual: "+btn.dataset.target;document.querySelectorAll(".target-option").forEach(x=>x.classList.toggle("selected",x===btn));}));
- const esp=$("esp-toggle");esp.addEventListener("click",()=>{const on=esp.getAttribute("aria-pressed")!=="true";esp.setAttribute("aria-pressed",String(on));esp.textContent=on?"OCULTAR PRÉVIA ESP":"ATIVAR PRÉVIA ESP";$("fov-preview").classList.toggle("esp-on",on);$("fov-circle").style.borderStyle=on?"dashed":"solid";});
- const range=$("fov-range");const draw=()=>{{$("fov-value").textContent=range.value+"°";$("fov-circle").style.width=(40+Number(range.value)/180*120)+"px";$("fov-circle").style.height=(40+Number(range.value)/180*120)+"px"}};range.addEventListener("input",draw);draw();
+ const range=$("fov-range");
+ const draw=()=>{{
+   $("fov-value").textContent=range.value+"°";
+   $("fov-circle").style.width=(40+Number(range.value)/180*120)+"px";
+   $("fov-circle").style.height=(40+Number(range.value)/180*120)+"px";
+ }};
+ range.addEventListener("input",draw);draw();
 }})();
 </script>""")
     return page('<section class="panel"><h2>Entrar com Key</h2><p class="muted">Digite a chave recebida do administrador.</p><form method="post" action="/login"><input name="key" placeholder="Cole sua Key aqui" autocomplete="off" required><button>VALIDAR ACESSO</button></form></section>')
