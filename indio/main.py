@@ -18,7 +18,7 @@ def page(content):
 *{box-sizing:border-box}body{margin:0;background:#08090d;color:#f4f4f5;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:20px}
 main{width:min(100%,440px)}.brand{text-align:center;margin-bottom:22px}.logo{width:min(100%,330px);height:auto;filter:drop-shadow(0 8px 20px #b51225aa)}.brand p{color:#9ca3af;letter-spacing:3px;font-size:11px}
 .panel{background:#14151b;border:1px solid #38313a;border-radius:18px;padding:24px;box-shadow:0 18px 60px #0009}h2{margin-top:0}input,button{width:100%;padding:14px;border-radius:10px;font:inherit}input{background:#090a0e;border:1px solid #45404a;color:white;margin:10px 0 14px}button{background:#c91f2b;border:0;color:white;font-weight:800;cursor:pointer}small,.muted{color:#a1a1aa}.status{padding:12px;border-radius:10px;background:#20232b;margin:14px 0}.ok{color:#86efac}.bad{color:#fca5a5}a{color:#f87171}.foot{text-align:center;color:#71717a;font-size:12px;margin-top:18px}
-.dashboard{max-width:100%}.welcome{display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:#fb6670;font-weight:800}.welcome h2{margin:5px 0}.live-dot{font-size:10px;color:#86efac;border:1px solid #285b3b;padding:7px 9px;border-radius:20px}.dashboard h3{font-size:14px;margin:22px 0 10px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#0d0e13;border:1px solid #34313a;border-radius:12px;padding:12px;min-width:0}.tile-icon{display:block;color:#ff5962;font-size:20px;margin-bottom:5px}.tile b,.tile strong,.tile small{display:block}.tile b{font-size:12px;color:#c4c4cc}.tile strong{font-size:13px;margin:5px 0;overflow-wrap:anywhere}.tile small{font-size:10px;color:#9696a0}.actions{display:grid;gap:9px}.actions button{margin:0}.secondary{background:#292a32;border:1px solid #51515c}.hint{font-size:12px}.notice{font-size:11px;line-height:1.5;color:#c4c4cc;background:#21191d;border-left:3px solid #c91f2b;padding:11px;border-radius:7px;margin:12px 0}.history{display:grid;gap:8px}.history-item{background:#0d0e13;border:1px solid #34313a;border-radius:10px;padding:10px}.history-item b,.history-item span,.history-item small{display:block}.history-item b{font-size:12px}.history-item span,.history-item small{font-size:11px;color:#a1a1aa;margin-top:3px}.fov-row{display:flex;justify-content:space-between;font-size:12px}.range{accent-color:#e52531;padding:0;margin:12px 0}.fov-preview{height:150px;border-radius:12px;background:radial-gradient(circle,#22242c,#090a0e);display:grid;place-items:center;position:relative;overflow:hidden}.fov-preview span{position:absolute;bottom:9px;font-size:9px;letter-spacing:2px;color:#777}.fov-preview div{border:2px solid #ff3542;border-radius:50%;box-shadow:0 0 18px #f22a3b55;max-width:130px;max-height:130px}.logout{margin-top:18px;background:#292a32;border:1px solid #51515c}
+.dashboard{max-width:100%}.welcome{display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:#fb6670;font-weight:800}.welcome h2{margin:5px 0}.live-dot{font-size:10px;color:#86efac;border:1px solid #285b3b;padding:7px 9px;border-radius:20px}.dashboard h3{font-size:14px;margin:22px 0 10px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#0d0e13;border:1px solid #34313a;border-radius:12px;padding:12px;min-width:0}.tile-icon{display:block;color:#ff5962;font-size:20px;margin-bottom:5px}.tile b,.tile strong,.tile small{display:block}.tile b{font-size:12px;color:#c4c4cc}.tile strong{font-size:13px;margin:5px 0;overflow-wrap:anywhere}.tile small{font-size:10px;color:#9696a0}.actions{display:grid;gap:9px}.actions button{margin:0}.secondary{background:#292a32;border:1px solid #51515c}.hint{font-size:12px}.notice{font-size:11px;line-height:1.5;color:#c4c4cc;background:#21191d;border-left:3px solid #c91f2b;padding:11px;border-radius:7px;margin:12px 0}.history{display:grid;gap:8px}.history-item{background:#0d0e13;border:1px solid #34313a;border-radius:10px;padding:10px}.history-item b,.history-item span,.history-item small{display:block}.history-item b{font-size:12px}.history-item span,.history-item small{font-size:11px;color:#a1a1aa;margin-top:3px}.fov-row{display:flex;justify-content:space-between;font-size:12px}.range{accent-color:#e52531;padding:0;margin:12px 0}.target-option.selected{background:#c91f2b;border-color:#ff5962}.fov-preview.esp-on{background:radial-gradient(circle,#29202a,#090a0e)}.fov-preview{height:150px;border-radius:12px;background:radial-gradient(circle,#22242c,#090a0e);display:grid;place-items:center;position:relative;overflow:hidden}.fov-preview span{position:absolute;bottom:9px;font-size:9px;letter-spacing:2px;color:#777}.fov-preview div{border:2px solid #ff3542;border-radius:50%;box-shadow:0 0 18px #f22a3b55;max-width:130px;max-height:130px}.logout{margin-top:18px;background:#292a32;border:1px solid #51515c}
 
 </style><main><header class="brand">
 <svg class="logo" viewBox="0 0 360 220" role="img" aria-label="Logo INDIO CHEAT" xmlns="http://www.w3.org/2000/svg">
@@ -59,10 +59,22 @@ async def home(request: Request):
   <h3>Histórico de ativações</h3>
   <div id="activation-history" class="history"><p class="muted">Carregando histórico…</p></div>
   <div class="notice"><b>Área de demonstração:</b> o FOV abaixo é apenas um controle visual ilustrativo. Não altera a câmera nem o funcionamento de jogos.</div>
+  <h3>Configurações visuais demonstrativas</h3>
+  <div class="tile" style="margin-bottom:10px"><b>Área de referência</b>
+    <div class="actions" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+      <button type="button" class="secondary target-option" data-target="Peito">PEITO</button>
+      <button type="button" class="secondary target-option" data-target="Pescoço">PESCOÇO</button>
+      <button type="button" class="secondary target-option" data-target="Cabeça">CABEÇA</button>
+    </div><p id="target-selected" class="muted hint" aria-live="polite">Seleção visual: Peito</p>
+  </div>
+  <div class="tile" style="margin-bottom:10px"><b>ESP demonstrativo</b>
+    <p class="muted hint">Prévia ilustrativa no painel; não identifica nem acompanha jogadores no jogo.</p>
+    <button type="button" id="esp-toggle" class="secondary" aria-pressed="false">ATIVAR PRÉVIA ESP</button>
+  </div>
   <h3>FOV demonstrativo</h3>
   <div class="fov-row"><label for="fov-range">Campo visual ilustrativo</label><output id="fov-value">90°</output></div>
   <input id="fov-range" class="range" type="range" min="30" max="180" value="90">
-  <div class="fov-preview"><div id="fov-circle"></div><span>PRÉVIA VISUAL</span></div>
+  <div class="fov-preview" id="fov-preview"><div id="fov-circle"></div><span>PRÉVIA VISUAL</span></div>
   <form method="post" action="/logout"><button class="logout" type="submit">SAIR</button></form>
 </section>
 <script>
@@ -94,6 +106,8 @@ async def home(request: Request):
    const limited=list.slice(0,10);localStorage.setItem("indio_activation_history",JSON.stringify(limited));
    $("activation-history").innerHTML=limited.map(x=>"<div class='history-item'><b>Key ativada</b><span>"+new Date(x.at*1000).toLocaleString("pt-BR")+"</span><small>Validade: "+String(x.expiry).replace(/[&<>"]/g,"")+"</small></div>").join("");
  }}catch(e){{$("activation-history").textContent="Histórico indisponível neste navegador."}}
+ document.querySelectorAll(".target-option").forEach(btn=>btn.addEventListener("click",()=>{$("target-selected").textContent="Seleção visual: "+btn.dataset.target;document.querySelectorAll(".target-option").forEach(x=>x.classList.toggle("selected",x===btn));}));
+ const esp=$("esp-toggle");esp.addEventListener("click",()=>{const on=esp.getAttribute("aria-pressed")!=="true";esp.setAttribute("aria-pressed",String(on));esp.textContent=on?"OCULTAR PRÉVIA ESP":"ATIVAR PRÉVIA ESP";$("fov-preview").classList.toggle("esp-on",on);$("fov-circle").style.borderStyle=on?"dashed":"solid";});
  const range=$("fov-range");const draw=()=>{{$("fov-value").textContent=range.value+"°";$("fov-circle").style.width=(40+Number(range.value)/180*120)+"px";$("fov-circle").style.height=(40+Number(range.value)/180*120)+"px"}};range.addEventListener("input",draw);draw();
 }})();
 </script>""")
