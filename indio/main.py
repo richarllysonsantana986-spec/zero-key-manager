@@ -79,14 +79,14 @@ async def home(request: Request):
 <script>
 (()=>{{
  const $=id=>document.getElementById(id);
- $("open-game").addEventListener("click",()=>{
+ $("open-game").addEventListener("click",()=>{{
    $("game-message").textContent="Tentando abrir o Free Fire…";
    window.location.href="intent://#Intent;scheme=freefire;package=com.dts.freefireth;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
-   setTimeout(()=>{$("game-message").textContent="Se não abrir, verifique se o Free Fire está instalado. Para Free Fire MAX, abra pelo ícone do aplicativo."},1800);
- });
- $("inject-info").addEventListener("click",()=>{
+   setTimeout(()=>{{$("game-message").textContent="Se não abrir, verifique se o Free Fire está instalado. Para Free Fire MAX, abra pelo ícone do aplicativo."}},1800);
+ }});
+ $("inject-info").addEventListener("click",()=>{{
    $("inject-message").textContent="Injeção não disponível: o navegador não pode modificar ou injetar código no jogo.";
- });
+ }});
  document.querySelectorAll(".target-option").forEach(btn=>btn.addEventListener("click",()=>{{
    $("target-selected").textContent="Seleção visual: "+btn.dataset.target;
    document.querySelectorAll(".target-option").forEach(x=>x.classList.toggle("selected",x===btn));
