@@ -41,7 +41,7 @@ async def home(request: Request):
         activation_id = html.escape(str(request.session.get("activation_id", activated)))
         return page(f"""
 <section class="panel dashboard">
-  <div class="welcome"><div><span class="eyebrow">INDIO CHEAT • ACESSO AUTORIZADO</span><h2>REMOTE USE / ANDROID</h2><p class="muted">Bem-vindo, {label}</p></div><span class="live-dot">KEY ATIVA</span></div>
+  <div class="welcome"><div><span class="eyebrow">INDIO CHEAT • ACESSO AUTORIZADO</span><h2>REMOTE IOS / ANDROID</h2><p class="muted">Bem-vindo, {label}</p></div><span class="live-dot">KEY ATIVA</span></div>
   <div class="status"><span class="ok">● SISTEMA AUTORIZADO</span><p>Validade: {expiry}</p></div>
   <div class="game-launch">
     <div><span class="eyebrow">PRONTO PARA JOGAR?</span><b>Free Fire</b><small>Abra o jogo instalado no seu Android.</small></div>
